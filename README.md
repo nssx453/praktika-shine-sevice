@@ -1,35 +1,26 @@
-# Веб-приложение «Шин-Сервис»
+# Веб-приложение «Шиномонтаж» (Вариант 102)
+Студент: Шевченко Анастасия Михайловна
+Группа: ИСП9-Kh34
 
-Практика: каталог услуг шиномонтажа и обратная связь
+## Технологии
+* Frontend: React, TypeScript, Tailwind CSS, Axios, Vite
+* Backend: Python, FastAPI, SQLite, Pydantic
+* Запуск: Docker Compose
 
-## Структура
-- `fastapi/` — сервер на Python и база SQLite
-- `src/components/` — повторно используемые элементы интерфейса
-- `src/pages/` — страницы сайта
-- `src/api/api.ts` — функция для запросов к серверу
-- `src/routes.ts` — маршруты и переходы между страницами
-
-## Запуск backend
+## Запуск проекта одной командой
+Убедитесь, что у вас установлен Docker Desktop.
+В корне проекта выполните:
 ```bash
-cd fastapi
-python -m venv venv
-# Windows: venv\\Scripts\\activate
-pip install -r requirements.txt
-uvicorn main:app --reload
-```
-API будет доступно по адресу http://127.0.0.1:8000, документация: http://127.0.0.1:8000/docs
+docker compose up --build
+Сайт: http://localhost:3000
+API (Swagger): http://localhost:8000/docs
 
-## Запуск frontend
-В другом окне терминала из корневой папки проекта:
-```bash
-npm install
-npm run dev
-```
-Адрес, который покажет Vite (обычно http://localhost:5173).
+Запуск без Docker (локально)
+Бэкенд: зайдите в папку fastapi, активируйте venv, установите pip install -r requirements.txt, запустите uvicorn main:app --reload.
 
-## Реализовано
-- просмотр каталога услуг и фильтрация по категории;
-- просмотр отдельной услуги;
-- публикация и просмотр отзывов;
-- отправка обращений;
-- хранение данных в SQLite.
+Фронтенд: в корне проекта выполните npm install, затем npm run dev.
+
+Учебные роли
+Клиент: доступен весь сайт (просмотр, заявки, отзывы).
+
+Администратор (Менеджер): доступен по адресу http://localhost:5173/admin (просмотр и обработка заявок).

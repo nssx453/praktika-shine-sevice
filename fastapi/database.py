@@ -1,7 +1,12 @@
 import sqlite3
+import os
 from pathlib import Path
+from dotenv import load_dotenv
 
-DB_PATH = Path(__file__).with_name("shin_service.db")
+load_dotenv()
+
+DB_NAME = os.getenv("DATABASE_NAME", "shin_service.db")
+DB_PATH = Path(__file__).with_name(DB_NAME)
 
 def get_connection():
     connection = sqlite3.connect(DB_PATH)
