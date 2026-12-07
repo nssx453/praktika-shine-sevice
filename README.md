@@ -104,12 +104,12 @@ VITE_API_URL=https://shin-service-backend.onrender.com
 
 ```
 praktika-shine-sevice/
-├── backend/                # FastAPI-приложение
+├── fastapi/                # FastAPI-приложение
 │   ├── main.py
 │   ├── models.py
 │   ├── schemas.py
 │   └── requirements.txt
-├── frontend/               # React + TypeScript (Vite)
+├              # React + TypeScript (Vite)
 │   ├── src/
 │   │   ├── pages/
 │   │   ├── components/
